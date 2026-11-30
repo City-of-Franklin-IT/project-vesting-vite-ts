@@ -13,6 +13,11 @@ RUN printf '%s\n' \
   '  listen 6005;' \
   '  server_name _;' \
   '  root /usr/share/nginx/html;' \
+  '  location = /health {' \
+  '    access_log off;' \
+  '    default_type text/plain;' \
+  '    return 200 "ok";' \
+  '  }' \
   '  location = / {' \
   '    return 302 /vesting/;' \
   '  }' \
@@ -26,4 +31,6 @@ RUN printf '%s\n' \
   '}' > /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html/vesting
 EXPOSE 6005
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:6005/health || exit 1
 CMD ["nginx", "-g", "daemon off;"]
