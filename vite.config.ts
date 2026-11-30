@@ -2,16 +2,16 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import tsconfigPaths from "vite-tsconfig-paths"
 import tailwindcss from '@tailwindcss/vite'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 export default defineConfig({
-  plugins: [tailwindcss(), react(), tsconfigPaths()],
+  plugins: [tailwindcss(), react()],
   base: '/vesting',
   resolve: {
+    tsconfigPaths: true,
     alias: {
       '@': path.resolve(__dirname, './src'),
       '@components': path.resolve(__dirname, './src/components'),
@@ -23,11 +23,13 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    esbuildOptions: {
+    rolldownOptions: {
+      transform: {
         // Node.js global to browser globalThis
         define: {
-            global: 'globalThis'
+          global: 'globalThis'
         }
+      }
     }
   },
   server: {
