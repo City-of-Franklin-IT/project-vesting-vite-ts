@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link, useLocation } from "react-router"
-import cofIcon from '@/assets/icons/cof/cof-primary-content.svg'
+import cofIcon from '@/assets/icons/cof/cof-seal.png'
 import claudeIcon from '@/assets/icons/claude/claude.webp'
 import { useAuth } from "@/context/Auth"
 import useHandleLogoutRedirect from "@/context/Auth/hooks/useHandleLogoutRedirect"

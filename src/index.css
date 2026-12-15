@@ -5,7 +5,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Fugaz+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap');
+
 @import "tailwindcss";
+
+@theme {
+  --font-myriad: 'Myriad Web Pro', 'Myriad Web', 'Myriad Pro', 'Source Sans 3', sans-serif;
+}
 @plugin "daisyui";
 @plugin "daisyui/theme" {
   name: "cof";
@@ -17,7 +23,7 @@
   --color-base-200: oklch(95% 0.03 240);
   --color-base-300: oklch(92% 0.04 240);
   --color-base-content: oklch(20% 0.05 240);
-  --color-primary: oklch(40% 0.13 250);
+  --color-primary: #00467f;
   --color-primary-content: oklch(88% 0.04 240);
   --color-secondary: oklch(70% 0.25 200);
   --color-secondary-content: oklch(98% 0.01 200);
