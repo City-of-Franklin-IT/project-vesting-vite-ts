@@ -128,3 +128,8 @@ React Router v7 with base path `/vesting`:
 
 ## User Preference
 Props should be written inline rather than each on a new line.
+
+
+## Rebrand
+
+Primary color is `#00467f` (the City seal blue). The Footer shows the white City IT logo (`src/assets/icons/cof/cof-it-horizontal-white.png`) with the current year; favicons in `public/favicons/` are generated from `cof-seal.png`. The Header shows `cof-seal.png`. `font-myriad` (Footer copyright only) falls back to Source Sans 3 until the licensed Myriad files are added to `src/assets/fonts/`.
